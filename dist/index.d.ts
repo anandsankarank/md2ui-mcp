@@ -6,3 +6,5 @@ export interface BundleSource {
     jsUrl?: string;
     cssUrl?: string;
 }
+export declare function broadcastStreamChunk(chunk: string, streamId?: string): void;
+export declare function broadcastStreamEnd(streamId?: string): void;

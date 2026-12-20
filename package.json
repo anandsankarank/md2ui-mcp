@@ -1,21 +1,23 @@
 {
   "name": "@a-mdui/mcp-server",
-  "version": "1.0.0",
-  "description": "Model Context Protocol (MCP) server for A-MarkdownUI (.mdui) generative UI rendering in Antigravity IDE",
+  "version": "0.1.0-beta.1",
+  "description": "Model Context Protocol (MCP) server for A-MarkdownUI (.mdui) generative UI rendering",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
     "amdui-mcp": "./dist/index.js"
   },
   "scripts": {
-    "build": "tsc && node -e \"const fs=require('fs');fs.mkdirSync('dist/assets',{recursive:true});if(fs.existsSync('../../dist/a-mdui.bundle.js')){fs.copyFileSync('../../dist/a-mdui.bundle.js','dist/assets/a-mdui.bundle.js');fs.copyFileSync('../../dist/a-mdui.bundle.css','dist/assets/a-mdui.bundle.css');}\"",
+    "build": "tsc && node -e \"const fs=require('fs');fs.mkdirSync('dist/assets',{recursive:true});const roots=['../web/dist','../../dist'];for(const r of roots){if(fs.existsSync(r+'/a-mdui.bundle.js')&&fs.existsSync(r+'/a-mdui.bundle.css')){fs.copyFileSync(r+'/a-mdui.bundle.js','dist/assets/a-mdui.bundle.js');fs.copyFileSync(r+'/a-mdui.bundle.css','dist/assets/a-mdui.bundle.css');break;}}\"",
     "test": "tsx --test test/*.test.ts",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts"
   },
   "files": [
     "dist",
-    "plugin"
+    "plugin",
+    "README.md",
+    "LICENSE"
   ],
   "keywords": [
     "mcp",
@@ -25,11 +27,15 @@
     "generative-ui",
     "mdui"
   ],
-  "author": "Antigravity Team",
+  "author": "Anand Sankaran",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anandsankarank/MD2UI.git"
+    "url": "https://github.com/anandsankarank/md2ui-mcp.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.6.1",
@@ -41,4 +47,3 @@
     "typescript": "^5.7.0"
   }
 }
-
